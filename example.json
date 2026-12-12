@@ -1,0 +1,8 @@
+{
+  "dataset_id": "demo-dataset",
+  "job_id": "demo-job-001",
+  "files": [
+    "scene.blend",
+    "frame-000001.png"
+  ]
+}

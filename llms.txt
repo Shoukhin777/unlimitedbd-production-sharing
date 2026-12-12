@@ -1,0 +1,18 @@
+# UnlimitedBD Production Sharing
+
+> Coordinate verified Windows-to-NAS production asset and render-output handoffs through operator-configured primary and backup shared-storage paths, with immutable job directories and a completion manifest.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: A symbolic dataset identifier, unique job ID, flat list of asset filenames, operator-selected source directory, and trusted primary and secondary paths to the same shared dataset. Both paths must contain an operator-created matching dataset marker.
+
+Outputs: Selected path role, streamed asset copies and verified SHA-256 completion manifest; separate consumer verification of file lengths and hashes.
+
+Limits: Reference application for an already mounted SMB or other shared filesystem. No mount creation, credentials, SSH/SCP, routing changes, SMB Multichannel configuration or network bandwidth claims. The path marker is an operator identity check, not authentication or proof of identical backing storage. Primary/secondary selection occurs before a write; never retries an uncertain write over the other path. Single producer per job, trusted directories and stable source files required. No cross-host distributed lock or protection from a malicious writer. Flat portable filenames only; at most 256 files, 16 GiB per file and 64 GiB total. No GPU use. Live dual-link and SMB failover have not been certified by these local tests.
